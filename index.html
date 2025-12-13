@@ -6,6 +6,15 @@
   <title>QADAM OTA</title>
   <style>
     /* CSS kodlari o'zgarmagan */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+NO:wght@100..400&display=swap');
+
+  *{
+          font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        
+        }
+
     body {
       font-family: Arial, sans-serif;
       padding: 10px;
@@ -48,13 +57,13 @@
     }
     .suggestions {
       position: absolute;
-      background-color: white;
-      border: 1px solid #ccc;
+      background-color: rgb(255, 255, 255);
+      border: none;
       max-height: 150px;
       overflow-y: auto;
       z-index: 1000;
       font-size: 16px;
-      width: 100%;
+      width: 95%;
     }
     .suggestion-item {
       padding: 6px;
@@ -100,10 +109,84 @@
     }
     th, td {
         border: 1px solid #000;
-        padding: 6px;
+        font-size: 18px;
         text-align: left;
+        
     }
+    
 }
+@media print {
+  body {
+    font-size: 12px;
+    margin: 10px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed; /* ustun kengligini qat’iy qiladi */
+    font-size: 12px;
+  }
+  .h3{
+    font-size: 22px;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #000;
+
+    text-align: center;
+    word-wrap: break-word;
+  }
+   .w{
+      width: 5px;
+      padding: 0;
+    }
+  
+
+  /* 🔹 Tartib raqami ustunini qat’iy tor qilish */
+  th:first-child,
+  td:first-child {
+    width: 35px !important; /* ustun endi o‘zgarmaydi */
+    max-width: 35px !important;
+    min-width: 35px !important;
+  }
+
+  /* Amallar ustunini va tugmalarni yashirish */
+  th:last-child,
+  td:last-child,
+  #newRow,
+  .actions {
+    display: none !important;
+  }
+
+  /* Jadval sarlavhasi chiroyli chiqsin */
+  th {
+    background-color: #f2f2f2;
+  }
+
+  /* Jami summa va mijoz ismini ajratish */
+  #jami,
+  #mijoz {
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  /* Sarlavha ixcham */
+  h2 {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  /* Sana ko'rsatish */
+  #printDate {
+    display: block !important;
+  }
+}
+
+
+
+
+
 
     #printTotalRow {
       display: none;
@@ -170,24 +253,31 @@
       background-color: #5a16ce;
     }
     th{
-        background-color: #4CAF50;
-        color: white;
+        background-color: #9b9b9b;
+        color: rgb(0, 0, 0);
     }
     .title {
         color: #000000;
-    }
+        font-family: 'Playwrite NO', sans-serif;
+        }
+      #printDate {
+        color: #333333;
+
+      }
+   
   </style>
 </head>
 <body>
 
   <h1 class="title">Qadam ota</h1>
+  <p id="printDate" style="text-align: center; font-size: 14px; color: #666; display: none;"></p>
 
   
 
   <table id="productTable">
     <thead>
       <tr>
-        <th>#</th>
+        <th class="w" style="width: 3%;">#</th>
         <th style="width:45%">Mahsulot nomi</th>
         <th style="width:10%">Soni</th>
         <th style="width:15%">Narxi (UZS)</th>
@@ -208,10 +298,10 @@
   <div class="controls">
     <button class="hisob" onclick="calculateTotal()">Hisoblash</button>
     <button class="toza" onclick="clearTable()">Tozalash</button>
-    <button class="chop" onclick="window.print()">Chop etish</button>
+    <button class="chop" onclick="addDateAndPrint()">Chop etish</button>
   </div>
 
-  <h3>Umumiy summa: <span id="total">0</span> so'm</h3>
+  <h3 class="h3">Umumiy summa: <span id="total">0</span> so'm</h3>
 
   <div id="clientInfo">
     <p><strong>Mijoz ismi:</strong> <input type="text" id="clientName" placeholder="Mijoz ismini kiriting"></p>
@@ -219,18 +309,21 @@
 
 <script>
 let a = 13000, b = 13000;
-//JSON.parse(localStorage.getItem('productDB')) ||
-let products =  [
+// JSON.parse(localStorage.getItem('productDB')) ||
+const products =  [
     
     
-    { nomi: "Mix katta", narxi:Math.round( 10000/a*b/100 )*100 },
+
+
+
+    { nomi: "Mix katta", narxi:Math.round( 9400/a*b/100 )*100 },
     { nomi: "Mix mayda-5,6", narxi: Math.round( 12000 /a*b/100)*100},
     { nomi: "Mix mayda-3,4,", narxi: Math.round( 14000 /a*b/100)*100},
     { nomi: "Mix mayda-2", narxi: Math.round( 19000 /a*b/100)*100},
     { nomi: "Samarez qora", narxi: Math.round( 23500 /a*b/100)*100},
     { nomi: "Samarez qora-1.6,1.9", narxi: Math.round( 27000 /a*b/100)*100},
-    { nomi: "Semichqa uchli", narxi: Math.round( 28000 /a*b/100)*100},
-    { nomi: "Semichqa pobidit", narxi: Math.round( 30000 /a*b/100)*100},
+    { nomi: "Semichka uchli", narxi: Math.round( 28000 /a*b/100)*100},
+    { nomi: "Semichka pobidit", narxi: Math.round( 30000 /a*b/100)*100},
     { nomi: "Temir shrup", narxi:Math.round( 27000 /a*b/100)*100 },
     { nomi: "Akfa shrup", narxi: Math.round( 30000 /a*b/100)*100},
     { nomi: "Bolt", narxi: Math.round( 21500 /a*b/100)*100},
@@ -312,12 +405,12 @@ let products =  [
     { nomi: "Xamut plastmas 30sm", narxi:Math.round( 13000/a*b/100)*100 },
     { nomi: "Xamut plastmas 40sm", narxi:Math.round( 14000/a*b/100)*100 },
     { nomi: "Tig' qoy qaychi", narxi:Math.round( 60000/a*b/100)*100 },
-    { nomi: "Qarbit", narxi:Math.round( 530000/a*b/100)*100 },
+    { nomi: "Qarbit", narxi:Math.round( 560000/a*b/100)*100 },
     { nomi: "Kulanka qora", narxi:Math.round( 14000/a*b/100)*100 },
     { nomi: "Falga 2", narxi:Math.round( 120000/a*b/100)*100 },
     { nomi: "Falga 3", narxi:Math.round( 135000/a*b/100)*100  },
     { nomi: "Falga 5", narxi:Math.round( 200000/a*b/100)*100 },
-    { nomi: "Sim qora", narxi:Math.round( 10200/a*b/100)*100 },
+    { nomi: "Sim qora", narxi:Math.round( 9800/a*b/100)*100 },
     { nomi: "Sim oq 1.2", narxi:Math.round( 14000/a*b/100)*100 },
     { nomi: "Setka soya (kvadrati)", narxi:Math.round( 3500/a*b/100)*100 },
     { nomi: "Lapata 700gr", narxi:Math.round( 18000/a*b/100)*100 },
@@ -333,7 +426,7 @@ let products =  [
     { nomi: "Ip qaish", narxi:Math.round( 25000/a*b/100)*100 },
     { nomi: "Ip tros", narxi:Math.round( 24000/a*b/100)*100 },
     { nomi: "Ip po'kak", narxi:Math.round( 2300/a*b/100)*100 },
-    { nomi: "Ip eshilgan", narxi:Math.round( 3000/a*b/100)*100 },
+    { nomi: "Ip eshilgan", narxi:Math.round( 3300/a*b/100)*100 },
     { nomi: "O'q 6,8mm", narxi:Math.round( 2500/a*b/100)*100 },
     { nomi: "O'q 10,12mm" , narxi:Math.round( 2800/a*b/100)*100 },
     { nomi: "Qantaqt katta", narxi:Math.round( 40000/a*b/100)*100 },
@@ -516,7 +609,7 @@ let products =  [
     { nomi: "Metr shishak 5m", narxi:Math.round( 10000 /a*b/100)*100},
     { nomi: "Metr shishak 10m", narxi:Math.round( 25000 /a*b/100)*100},
     { nomi: "Gruntofka 3kg", narxi:Math.round( 34000/a*b/100)*100 },
-    { nomi: "Arsenal elektrot-2.5,3", narxi:Math.round( 101000/a*b/100)*100 },
+    { nomi: "Arsenal elektrot-2.5,3", narxi:Math.round( 100000/a*b/100)*100 },
     { nomi: "Arsenal elektrot-4", narxi:Math.round( 190000/a*b/100)*100 },
     { nomi: "Sertsa 70mm", narxi:Math.round( 11800/a*b/100)*100 },
     { nomi: "Sertsa 80mm quloqli", narxi:Math.round( 17000/a*b/100)*100 },
@@ -702,7 +795,7 @@ let products =  [
     { nomi: "38115 Atvyortka datchiq TOLSEN", narxi:Math.round( 13000 /a*b/100)*100},
     { nomi: "Yirmala travitel", narxi:Math.round( 30000/a*b/100)*100 },
     { nomi: "Zvanoq arzon", narxi:Math.round( 28000/a*b/100)*100 },
-    { nomi: "Gaz", narxi:Math.round( 17000 /a*b/100)*100},
+    { nomi: "Gaz", narxi:Math.round( 15000 /a*b/100)*100},
     { nomi: "Kalit shestiqran katta", narxi:Math.round( 23000/a*b/100)*100 },
     { nomi: "Magnit katta", narxi:Math.round( 2400/a*b/100)*100 },
     { nomi: "Karbilyator o't oraq dori sapak", narxi:Math.round( 43000/a*b/100)*100 },
@@ -827,7 +920,7 @@ let products =  [
     { nomi: "Amerikanka orginal 25mm", narxi:Math.round( 18000 /a*b/100)*100},
     { nomi: "Amerikanka orginal 32mm", narxi:Math.round( 21000/a*b/100)*100 },
     { nomi: "Qran amerikankali 15mm", narxi:Math.round( 34000/a*b/100)*100 },
-    { nomi: "Qran amerikankali 20mm", narxi:Math.round( 43000 /a*b/100)*100},
+    { nomi: "Qran amerikankali 20mm", narxi:Math.round( 42000 /a*b/100)*100},
     { nomi: "Qran amerikankali ugl 20mm", narxi:Math.round( 54000 /a*b/100)*100},
     { nomi: "Sifon katta kalla", narxi:Math.round( 56000 /a*b/100)*100},
     { nomi: "Parrok qora 12x12", narxi:Math.round( 42000 /a*b/100)*100},
@@ -985,7 +1078,7 @@ let products =  [
     { nomi: "Najdaq kat-kat 180mm", narxi:Math.round( 8500 /a*b/100)*100},
     { nomi: "Reduqtor rosiya", narxi:Math.round( 49000/a*b/100)*100 },
     { nomi: "Dori sapak nosos", narxi:Math.round( 5500 /a*b/100)*100},
-    { nomi: "TV qabel (taxta)", narxi:Math.round( 330000 /a*b/100)*100},
+    { nomi: "TV qabel (taxta)", narxi:Math.round( 315000 /a*b/100)*100},
     { nomi: "Disk shiripovka luga  150mm", narxi:Math.round( 14800 /a*b/100)*100},
     { nomi: "Qraska nitra 3L", narxi:Math.round( 89000 /a*b/100)*100},
     { nomi: "Skoch malyar 2x25", narxi:Math.round( 2400 /a*b/100)*100},
@@ -1206,7 +1299,7 @@ let products =  [
     { nomi: "41029 Oyna almaz TOLSEN", narxi:Math.round( 27000 /a*b/100)*100},
     { nomi: "57163 Mufti sabzi TOLSEN", narxi:Math.round( 13200 /a*b/100)*100},
     { nomi: "43042 Pistolet germetik TOLSEN", narxi:Math.round( 28500 /a*b/100)*100},
-    { nomi: "Ayrazol arzon", narxi:Math.round( 10800 /a*b/100)*100},
+    { nomi: "Ayrazol arzon", narxi:Math.round( 10200 /a*b/100)*100},
     { nomi: "Zgon 15mm eron", narxi:Math.round( 3500/a*b/100)*100},
     { nomi: "Mufti temir 32mm", narxi:Math.round( 5500 /a*b/100)*100},
     { nomi: "Qullap kapalak 400gr", narxi:Math.round( 11000 /a*b/100)*100},
@@ -1279,7 +1372,7 @@ let products =  [
     { nomi: "Lis aristo'n ", narxi:Math.round( 28000/a*b/100)*100 },
     { nomi: "Urven arzon 60 sm", narxi:Math.round( 30000 /a*b/100)*100},
     { nomi: "Aristo'n qlapn nero' ", narxi:Math.round( 25000 /a*b/100)*100},
-    { nomi: "Leyka mini ptotalochni", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Leyka mini patalochni", narxi:Math.round( 22000 /a*b/100)*100},
     { nomi: "Simistitl lopka DAS ", narxi:Math.round( 64000 /a*b/100)*100},
     { nomi: "Qompressor shtussr  kichik", narxi:Math.round( 5000/a*b/100)*100 },
     { nomi: "Sim 2x4 arzon", narxi:Math.round( 1630 /a*b/10)*10},
@@ -1539,7 +1632,7 @@ let products =  [
     { nomi: "Perehot 40x32 sariq", narxi:Math.round( 10000 /a*b/100)*100},
     { nomi: "Valik toyoq 3m", narxi:Math.round( 30000 /a*b/100)*100},
     { nomi: "Panel ugl", narxi:Math.round( 22000 /a*b/100)*100},
-    { nomi: "Torka xitoy", narxi:Math.round( 7000 /a*b/100)*100},
+    { nomi: "Torka xitoy", narxi:Math.round( 6000 /a*b/100)*100},
     { nomi: "Skoch nilonim", narxi:Math.round( 19000 /a*b/100)*100},
     { nomi: "Qaychi universal kichik", narxi:Math.round( 15000 /a*b/100)*100},
     { nomi: "Mahavitsa oq", narxi:Math.round( 13000 /a*b/100)*100},
@@ -1736,7 +1829,7 @@ let products =  [
     { nomi: "Shpatel qora 35sm", narxi:Math.round( 18000 /a*b/100)*100},
     { nomi: "Kalit 10-nabor", narxi:Math.round( 80000 /a*b/100)*100},
     { nomi: "Kalit 8-nabor", narxi:Math.round( 60000 /a*b/100)*100},
-    { nomi: "Mufti topli", narxi:Math.round( 15000 /a*b/100)*100},
+    { nomi: "Mufti topli", narxi:Math.round( 14000 /a*b/100)*100},
     { nomi: "Adaptor topli pol", narxi:Math.round( 10000 /a*b/100)*100},
     { nomi: "Zgon sariq 25mm", narxi:Math.round( 4000 /a*b/100)*100},
     { nomi: "Simistitel das lapka  ", narxi:Math.round( 64000 /a*b/100)*100},
@@ -2066,7 +2159,7 @@ let products =  [
     { nomi: "Kley SAUDAL 400gr", narxi:Math.round( 53000 /a*b/100)*100},
     { nomi: "Bur 8x160mm", narxi:Math.round( 4000 /a*b/100)*100},
     { nomi: "Rolik tepa", narxi:Math.round( 30000 /a*b/100)*100},
-    { nomi: "simistitel  2612", narxi:Math.round( 125000 /a*b/100)*100},
+    { nomi: "Simistitel 2612", narxi:Math.round( 125000 /a*b/100)*100},
     { nomi: "Shpankalit akfa", narxi:Math.round( 6500 /a*b/100)*100},
     { nomi: "Sverlo arzon 8mm", narxi:Math.round( 8000 /a*b/100)*100},
     { nomi: "sverlo arzon 4mm", narxi:Math.round( 2500 /a*b/100)*100},
@@ -2761,7 +2854,7 @@ let products =  [
     { nomi: "Adaptor 20mm azia nr", narxi:Math.round( 7500 /a*b/100)*100},
     { nomi: "Adaptor 25mm azia nr", narxi:Math.round( 11500/a*b/100)*100},
     { nomi: "Chotka balon shishak", narxi:Math.round( 10000 /a*b/100)*100},
-    { nomi: "Go'nyo sariq 40sm", narxi:Math.round( 8000 /a*b/100)*100},
+    { nomi: "Go'nyo sariq 40sm", narxi:Math.round( 9000 /a*b/100)*100},
     { nomi: "Najopka lit polastmast dasta", narxi:Math.round( 24000 /a*b/100)*100},
     { nomi: "Chotka qurum", narxi:Math.round( 15000 /a*b/100)*100},
     { nomi: "Gaz plita HALEY", narxi:Math.round( 195000 /a*b/100)*100},
@@ -2790,7 +2883,6 @@ let products =  [
     { nomi: "Filtr ichi 3li", narxi:Math.round( 28000 /a*b/100)*100},
     { nomi: "Shvabra", narxi:Math.round( 37000 /a*b/100)*100},
     { nomi: "Bruchatka chotka", narxi:Math.round( 38000 /a*b/100)*100},
-    { nomi: "Oyna yuvadigan", narxi:Math.round( 45000 /a*b/100)*100},
     { nomi: "Planka kichik qalin", narxi:Math.round( 3500 /a*b/100)*100},
     { nomi: "Bachoq suv sapak 3L", narxi:Math.round( 50000 /a*b/100)*100},
     { nomi: "50102 Tros qanalizatsiya 9mm 10m TOLSEN", narxi:Math.round( 130000 /a*b/100)*100},
@@ -2860,8 +2952,8 @@ let products =  [
     { nomi: "Batareyka tolsen katta 60004", narxi:Math.round( 10000 /a*b/100)*100},
     { nomi: "Kulonka oq", narxi:Math.round( 20500 /a*b/100)*100},
     { nomi: "Serpenka MAGNUS 1mx20m", narxi:Math.round( 90000 /a*b/100)*100},
-    { nomi: "Serpenka MAGNUS 1mx30m", narxi:Math.round( 13000 /a*b/100)*100},
-    { nomi: "Serpenka MAGNUS 1mx45m", narxi:Math.round( 18000 /a*b/100)*100}, 
+    { nomi: "Serpenka MAGNUS 1mx30m", narxi:Math.round( 130000 /a*b/100)*100},
+    { nomi: "Serpenka MAGNUS 1mx45m", narxi:Math.round( 180000 /a*b/100)*100}, 
     { nomi: "Ilgak lyustra katta", narxi:Math.round( 2000 /a*b/100)*100},
     { nomi: "Salnik 50mm", narxi:Math.round( 450 /a*b/10)*10},
     { nomi: "Chalak qizil 12L", narxi:Math.round( 15500 /a*b/100)*100},
@@ -2897,7 +2989,7 @@ let products =  [
     { nomi: "Gvazdyor LIT 75sm", narxi:Math.round( 65000 /a*b/100)*100},
     { nomi: "Gvazdyor LIT 60sm", narxi:Math.round( 57000 /a*b/100)*100},
     { nomi: "Gvazdyor LIT 45sm", narxi:Math.round( 50000 /a*b/100)*100},
-    { nomi: "Go'nyo sariq 35sm", narxi:Math.round( 7500 /a*b/100)*100},
+    { nomi: "Go'nyo sariq 35sm", narxi:Math.round( 8500 /a*b/100)*100},
     { nomi: "Go'nyo sariq 25sm", narxi:Math.round( 7000 /a*b/100)*100},
     { nomi: "Ugolnik oq plastmast katta", narxi:Math.round( 11000 /a*b/100)*100},
     { nomi: "Zima-leta katta", narxi:Math.round( 7000 /a*b/100)*100},
@@ -3174,7 +3266,7 @@ let products =  [
     { nomi: "Pistolet germetik oranjiviy", narxi:Math.round( 11800 /a*b/100)*100},
     { nomi: "Batareya akfa", narxi:Math.round( 570000 /a*b/100)*100},
     { nomi: "Qran 2li shtutser", narxi:Math.round( 20000 /a*b/100)*100},
-    { nomi: "Simistitel oyoq nero", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Simistitel oyoq nero", narxi:Math.round( 48000 /a*b/100)*100},
     { nomi: "Metr EPA 2m", narxi:Math.round( 12000 /a*b/100)*100},
     { nomi: "Vesta 2li pere klyuchatr", narxi:Math.round( 21500 /a*b/100)*100},
     { nomi: "Dusel rich 2li razvetka qopqoqli nr", narxi:Math.round( 35000 /a*b/100)*100},
@@ -3274,7 +3366,7 @@ let products =  [
     { nomi: "Mufti eron 40mm", narxi:Math.round( 9000 /a*b/100)*100},
     { nomi: "Ten MARKET", narxi:Math.round( 100000 /a*b/100)*100},
     { nomi: "Ten ROYAL ", narxi:Math.round( 165000 /a*b/100)*100},
-    { nomi: "Suvarka papa (juft)", narxi:Math.round( 18000 /a*b/100)*100},
+    { nomi: "Suvarka papa (juft)", narxi:Math.round( 25000 /a*b/100)*100},
     { nomi: "Tilla 1sm", narxi:Math.round( 2800 /a*b/100)*100},
     { nomi: "Tilla 2sm", narxi:Math.round( 5600 /a*b/100)*100},
     { nomi: "Tilla 1.5sm", narxi:Math.round( 4200 /a*b/100)*100},
@@ -3591,8 +3683,8 @@ let products =  [
     { nomi: "Tosh oq charx 250mm", narxi:Math.round( 150000 /a*b/100)*100},
     { nomi: "BELT akril narujniy dumaloq 24w", narxi:Math.round( 24000 /a*b/100)*100},
     { nomi: "BELT akril narujniy tortburchak 24w", narxi:Math.round( 25000 /a*b/100)*100},
-    { nomi: "Qaychi profil pollvon 12-1 uzun", narxi:Math.round( 40000 /a*b/100)*100},
-    { nomi: "Qaychi profil pollvon 10-1 kalta", narxi:Math.round( 50000 /a*b/100)*100},
+    { nomi: "Qaychi profil pollvon 12-1 uzun", narxi:Math.round( 50000 /a*b/100)*100},
+    { nomi: "Qaychi profil pollvon 10-1 kalta", narxi:Math.round( 40000 /a*b/100)*100},
     { nomi: "Simistitel to'q oltin", narxi:Math.round( 160000 /a*b/100)*100},
     { nomi: "Piqa 8mm arzon", narxi:Math.round( 7000 /a*b/100)*100},
     { nomi: "Kley MAGNUS 400gr", narxi:Math.round( 40000 /a*b/100)*100},
@@ -3600,7 +3692,7 @@ let products =  [
     { nomi: "Metr SPARTA 30m qaziq ", narxi:Math.round( 50000 /a*b/100)*100},
     { nomi: "Metr SPARTA 20m qaziq", narxi:Math.round( 40000 /a*b/100)*100},
     { nomi: "Shlanka kirmashin soruvchi", narxi:Math.round( 27000 /a*b/100)*100},
-    { nomi: "BELT akril narujniy dumoloq 36w", narxi:Math.round( 27000 /a*b/100)*100},
+    { nomi: "BELT akril narujniy dumoloq 36w", narxi:Math.round( 37000 /a*b/100)*100},
     { nomi: "BELT akril narujniy tortburchak 36w", narxi:Math.round( 39000 /a*b/100)*100},
     { nomi: "Belt akril narujnit dumoloq 24w", narxi:Math.round( 25000 /a*b/100)*100},
     { nomi: "BELT akril vnutrinniy dumaloq 24w", narxi:Math.round( 20000 /a*b/100)*100},
@@ -3613,7 +3705,6 @@ let products =  [
     { nomi: "Pasta idish stakanli", narxi:Math.round( 32000 /a*b/100)*100},
     { nomi: "Izolenta arzon katta", narxi:Math.round( 2500 /a*b/100)*100},
     { nomi: "Aftamat chint 2 paz 63", narxi:Math.round( 40000 /a*b/100)*100},
-    { nomi: "Drabila MAGNUS katta", narxi:Math.round( 53000 /a*b/100)*100},
     { nomi: "Shpankalit eron katta", narxi:Math.round( 3400 /a*b/100)*100},
     { nomi: "Shpankalit akfa katta", narxi:Math.round( 8000 /a*b/100)*100},
     { nomi: "Disk LUGA 350mm rasiya", narxi:Math.round( 45000 /a*b/100)*100},
@@ -3628,7 +3719,7 @@ let products =  [
     { nomi: "A kalit FERRO katta", narxi:Math.round( 68000 /a*b/100)*100},
     { nomi: "Gaz balon katta", narxi:Math.round( 470000 /a*b/100)*100},
     { nomi: "Fun o'rbek kok", narxi:Math.round( 6500 /a*b/100)*100},
-    { nomi: "Udinitel lezard 7m 2li", narxi:Math.round( 65000 /a*b/100)*6500},
+    { nomi: "Udinitel lezard 7m 2li", narxi:Math.round( 65000 /a*b/100)*100},
     { nomi: "Gaz shlanka sariq 100sm 20mm", narxi:Math.round( 28000 /a*b/100)*100},
     { nomi: "Rolik tepa 1 pochipnikli", narxi:Math.round( 7000 /a*b/100)*100},
     { nomi: "Simistitel DAS lapka 8825 ", narxi:Math.round( 64000 /a*b/100)*100},
@@ -3738,6 +3829,176 @@ let products =  [
     { nomi: "Instrument yashik EMTOP kichik", narxi:Math.round( 300000 /a*b/100)*100},
     { nomi: "Qlipsa topli pol", narxi:Math.round( 180 /a*b/100)*100},
     { nomi: "Topli pol shlanka alyumin", narxi:Math.round( 4100 /a*b/100)*100},
+    { nomi: "Katman katta 60sm", narxi:Math.round( 34000 /a*b/100)*100},
+    { nomi: "Balta vodiy katta", narxi:Math.round( 38000 /a*b/100)*100},
+    { nomi: "Bachoq 12L NERO", narxi:Math.round( 185000 /a*b/100)*100},
+    { nomi: "Bachoq 18L NERO", narxi:Math.round( 215000 /a*b/100)*100},
+    { nomi: "Skoch alyumin 20sm", narxi:Math.round( 35000 /a*b/100)*100},
+    { nomi: "Qapqaq qalodis plastmast katta", narxi:Math.round( 185000 /a*b/100)*100},
+    { nomi: "Torka dumoloq", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Pistolet kampresor kichik", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Pistolet kampresor epiqa", narxi:Math.round( 45000 /a*b/100)*100},
+    { nomi: "Pistolet vozduh datchik", narxi:Math.round( 120000 /a*b/100)*100},
+    { nomi: "Mangal yenlanmidon katta", narxi:Math.round( 170000 /a*b/100)*100},
+    { nomi: "Mangal yenladon katta", narxi:Math.round( 170000 /a*b/100)*100},
+    { nomi: "Qapqaq qalodis katta vodiy", narxi:Math.round( 470000 /a*b/100)*100},
+    { nomi: "Qapqaq qalodis ortacha vodiy", narxi:Math.round( 420000 /a*b/100)*100},
+    { nomi: "Qapqaq qalodis kichik vodiy", narxi:Math.round( 370000 /a*b/100)*100},
+    { nomi: "Zasholka ortacha", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Quyosh pechka akalon", narxi:Math.round( 90000 /a*b/100)*100},
+    { nomi: "Speral pechka", narxi:Math.round( 27000 /a*b/100)*100},
+    { nomi: "Qaychi profil pollvon 10-1 kalta", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "Qraska UZCOLOR alyumin 400 C", narxi:Math.round( 38000 /a*b/100)*100},
+    { nomi: "Disk UNIVERSAL ELTN 230mm", narxi:Math.round( 95000 /a*b/100)*100},
+    { nomi: "Udinitel lezard 7m 2li", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "Trap plastmast 10x10 ispan", narxi:Math.round( 7000 /a*b/100)*100},
+    { nomi: "Trap plastmast 15x15 ispan", narxi:Math.round( 12000 /a*b/100)*100},
+    { nomi: "Nasos pollvon 550", narxi:Math.round( 730000 /a*b/100)*100},
+    { nomi: "Quyosh pechka AYUBA katta", narxi:Math.round( 130000 /a*b/100)*100},
+    { nomi: "Quyosh pechka AYUBA kichik", narxi:Math.round( 100000 /a*b/100)*100},
+    { nomi: "Shit VESTA 8li", narxi:Math.round( 32000 /a*b/100)*100},
+    { nomi: "Skoch malyar 4x35", narxi:Math.round( 6500 /a*b/100)*100},
+    { nomi: "BELT akril narujniy dumoloq 48w", narxi:Math.round( 60000 /a*b/100)*100},
+    { nomi: "BELT plafon 18w", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "Ip eshilgan katta", narxi:Math.round( 14000 /a*b/100)*100},
+    { nomi: "Nasatka utyuk 20mm NERO", narxi:Math.round( 10000 /a*b/100)*100},
+    { nomi: "46414 Ugolnik 10x6", narxi:Math.round( 7500 /a*b/100)*100},
+    { nomi: "Simistitel TANK stoyka", narxi:Math.round( 210000 /a*b/100)*100},
+    { nomi: "Pena arzon", narxi:Math.round( 16000 /a*b/100)*100},
+    { nomi: "No'l shina 4", narxi:Math.round( 8000 /a*b/100)*100},
+    { nomi: "No'l shina 6", narxi:Math.round( 10000 /a*b/100)*100},
+    { nomi: "Qaronka 120mm beton kok", narxi:Math.round( 290000 /a*b/100)*100},
+    { nomi: "Suvarka sim qamplekt 3m", narxi:Math.round( 140000 /a*b/100)*100},
+    { nomi: "Pena MARTSEL 850gr", narxi:Math.round( 42000 /a*b/100)*100},
+    { nomi: "Qlipsa temir 50mm", narxi:Math.round( 4500 /a*b/100)*100},
+    { nomi: "Qlipsa temir 63mm", narxi:Math.round( 5500 /a*b/100)*100},
+    { nomi: "Mostnik 32mm", narxi:Math.round( 5500 /a*b/100)*100},
+    { nomi: "Gaz shlanka sariq 60sm NERO", narxi:Math.round( 33000 /a*b/100)*100},
+    { nomi: "Gaz shlanka sariq 100sm NERO", narxi:Math.round( 38000 /a*b/100)*100},
+    { nomi: "Fun pollvon 15m", narxi:Math.round( 7600 /a*b/100)*100},
+    { nomi: "Nasos ZARB 550", narxi:Math.round( 700000 /a*b/100)*100},
+    { nomi: "Nasos ZARB 370", narxi:Math.round( 600000 /a*b/100)*100},
+    { nomi: "Nasos ZARB 32-7", narxi:Math.round( 300000 /a*b/100)*100},
+    { nomi: "97292 Nasos", narxi:Math.round( 745000 /a*b/100)*100},
+    { nomi: "Gaz shlanka sariq 120sm NERO", narxi:Math.round( 42000 /a*b/100)*100},
+    { nomi: "Gaz shlanka sariq 150sm NERO", narxi:Math.round( 48000 /a*b/100)*100},
+    { nomi: "Gaz shlanka sariq 80sm NERO", narxi:Math.round( 34000 /a*b/100)*100},
+    { nomi: "Gazavoy kalit 1", narxi:Math.round( 35000 /a*b/100)*100},
+    { nomi: "Gazavoy kalit 1.5", narxi:Math.round( 52000 /a*b/100)*100},
+    { nomi: "Gazavoy kalit 2", narxi:Math.round( 76000 /a*b/100)*100},
+    { nomi: "10293 Dasta to'kish", narxi:Math.round( 17000 /a*b/100)*100},
+    { nomi: "Stepler FERRO", narxi:Math.round( 47000 /a*b/100)*100},
+    { nomi: "703317 Qaronka beton 73mm", narxi:Math.round( 58000 /a*b/100)*100},
+    { nomi: "86618 Torka", narxi:Math.round( 19000 /a*b/100)*100},
+    { nomi: "Qaronka qafel 35mm FERRO piqasiz", narxi:Math.round( 17000 /a*b/100)*100},
+    { nomi: "Disk almaz EPA gul 180mm", narxi:Math.round( 130000 /a*b/100)*100},
+    { nomi: "Qran buqsa 20mm TSJ", narxi:Math.round( 11000 /a*b/100)*100},
+    { nomi: "21634 Balta DENZEL", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "Ten arzon", narxi:Math.round( 42000 /a*b/100)*100},
+    { nomi: "Gazavoy kalit LIT ortcha", narxi:Math.round( 58000 /a*b/100)*100},
+    { nomi: "Filtr Y 20mm bronza", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "86634 Politorka ", narxi:Math.round( 45000 /a*b/100)*100},
+    { nomi: "76757 Disk almazniy gul 125mm TOLSEN", narxi:Math.round( 59000 /a*b/100)*100},
+    { nomi: "76420 Yarg'i 115mm TOLSEN", narxi:Math.round( 35000 /a*b/100)*100},
+    { nomi: "Qaronka qafel 50mm MTX", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Qaronka qafel piqa 55mm", narxi:Math.round( 45000 /a*b/100)*100},
+    { nomi: "Qaronka qafel 45mm FERRO piqasiz", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "Qaronka qafel 40mm FERRO piqasiz", narxi:Math.round( 18000 /a*b/100)*100},
+    { nomi: "Qaronka qafel 35mm FERRO piqasiz", narxi:Math.round( 17000 /a*b/100)*100},
+    { nomi: "Qaronka qafel piqa 75mm", narxi:Math.round( 67000 /a*b/100)*100},
+    { nomi: "Shrupavyord VECTOR 20w", narxi:Math.round( 290000 /a*b/100)*100},
+    { nomi: "Shrupavyord VECTOR 48w", narxi:Math.round( 400000 /a*b/100)*100},
+    { nomi: "Ego'v dastasiz", narxi:Math.round( 6000 /a*b/100)*100},
+    { nomi: "Shpatel 30sm qizil", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Belcha temir", narxi:Math.round( 7500 /a*b/100)*100},
+    { nomi: "Yirmala plastmast", narxi:Math.round( 9000 /a*b/100)*100},
+    { nomi: "Stepler pollvon plastmast", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Shaybi mayda", narxi:Math.round( 26000 /a*b/100)*100},
+    { nomi: "Qulf kichik", narxi:Math.round( 6000 /a*b/100)*100},
+    { nomi: "Qran BOOU 20mm", narxi:Math.round( 15500 /a*b/100)*100},
+    { nomi: "Trap NERO temir 0016", narxi:Math.round( 45000 /a*b/100)*100},
+    { nomi: "Lapata perefarator kichik FERRO", narxi:Math.round( 9000 /a*b/100)*100},
+    { nomi: "Lapata perefarator kichik enli FERRO", narxi:Math.round( 14000 /a*b/100)*100},
+    { nomi: "Qran BOOU 25mm", narxi:Math.round( 19500 /a*b/100)*100},
+    { nomi: "Qo'liq MAGNUS kok", narxi:Math.round( 11000 /a*b/100)*100},
+    { nomi: "Qo'liq MAGNUS oranjiviy", narxi:Math.round( 4000 /a*b/100)*100},
+    { nomi: "Lampa BELT 15w nol", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Pena MARTSEL 350gr", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Qran plastmast 20mm nero", narxi:Math.round( 15500 /a*b/100)*100},
+    { nomi: "Qulf DOSSOL 40mm", narxi:Math.round( 13000 /a*b/100)*100},
+    { nomi: "Qulf DIMAGO 60mm", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "Qran NERO 15mm", narxi:Math.round( 23000 /a*b/100)*100},
+    { nomi: "Oyna yuvadigan kichik", narxi:Math.round( 16000 /a*b/100)*100},
+    { nomi: "Jajigalka elktroniy kichik", narxi:Math.round( 10000 /a*b/100)*100},
+    { nomi: "Masterok qora Magnus", narxi:Math.round( 28000 /a*b/100)*100},
+    { nomi: "Masterok ko'k Magnus", narxi:Math.round( 24000 /a*b/100)*100},
+    { nomi: "Masterok taxta Magnus", narxi:Math.round( 14000 /a*b/100)*100},
+    { nomi: "Naqaneshnik mis 25mm", narxi:Math.round( 6500 /a*b/100)*100},
+    { nomi: "Sverlo archa 4-32mm MTX", narxi:Math.round( 75000 /a*b/100)*100},
+    { nomi: "Suvarka papa (juft)", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "Lampa BELT 30w nol", narxi:Math.round( 28000 /a*b/100)*100},
+    { nomi: "Lampa BELT 12w nol", narxi:Math.round( 15000 /a*b/100)*100},
+    { nomi: "Disk STARFIX 230mm", narxi:Math.round( 9000 /a*b/100)*100},
+    { nomi: "Dasta bolta rosiya", narxi:Math.round( 29000 /a*b/100)*100},
+    { nomi: "Fanarik 770", narxi:Math.round( 79000 /a*b/100)*100},
+    { nomi: "235499 Bchki", narxi:Math.round( 52000 /a*b/100)*100},
+    { nomi: "Gofra seriy kichik", narxi:Math.round( 38000 /a*b/100)*100},
+    { nomi: "Lampa BELT 9w nol", narxi:Math.round( 15000 /a*b/100)*100},
+    { nomi: "Nasos ZARB 25-6", narxi:Math.round( 260000 /a*b/100)*100},
+    { nomi: "Serpenka MAGNUS 1mx20m", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "Leyka temir ptotalochni", narxi:Math.round( 12000 /a*b/100)*100},
+    { nomi: "Amerikanka orginal 25mm temir", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Amerikanka orginal 20mm temir", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Shpatel MAGNUS 10sm", narxi:Math.round( 6800 /a*b/100)*100},
+    { nomi: "U filtr broznza 15mm", narxi:Math.round( 15000 /a*b/100)*100},
+    { nomi: "U filtr broznza 20mm", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "U filtr broznza 25mm", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "U filtr broznza 32mm", narxi:Math.round( 55000 /a*b/100)*100},
+    { nomi: "Masterok MAGNUS qora", narxi:Math.round( 28000 /a*b/100)*100},
+    { nomi: "Shit 25x37sm qalin", narxi:Math.round( 55000 /a*b/100)*100},
+    { nomi: "Setka moyka", narxi:Math.round( 3500 /a*b/100)*100},
+    { nomi: "Sverlo MAGNUS 8mm", narxi:Math.round( 7500 /a*b/100)*100},
+    { nomi: "Parda tayoq 80sm", narxi:Math.round( 18000 /a*b/100)*100},
+    { nomi: "Amerikanka vodaprod 15mm", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Amerikanka vodaprod 20mm", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Dimahod qapi 40x30", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Yarg'i ELTN 150mm", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Tefal NIKAI", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Qamer paqrushka 400-8 orginal", narxi:Math.round( 120000 /a*b/100)*100},
+    { nomi: "Vilka AY-KA  ", narxi:Math.round( 13000 /a*b/100)*100},
+    { nomi: "Disk almazniy kasik kasik EPA 105mm", narxi:Math.round( 22000 /a*b/100)*100},
+    { nomi: "Pila yarg'i MAGNUS 125mm", narxi:Math.round( 28000 /a*b/100)*100},
+    { nomi: "Yarg'i GERMAFLEQS 180mm", narxi:Math.round( 20000 /a*b/100)*100},
+    { nomi: "902409 Atak", narxi:Math.round( 130000 /a*b/100)*100},
+    { nomi: "Trap DAS temir 50sm", narxi:Math.round( 150000 /a*b/100)*100},
+    { nomi: "45069 Ochki TOLSEN", narxi:Math.round( 33000 /a*b/100)*100},
+    { nomi: "Metr AFIX 5m", narxi:Math.round( 13000 /a*b/100)*100},
+    { nomi: "Metr LIT 5m", narxi:Math.round( 13000 /a*b/100)*100},
+    { nomi: "Lampa dilivnoy 90sm 30w", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Qran amerikankali 15mm ugl", narxi:Math.round( 40000 /a*b/100)*100},
+    { nomi: "Lampa dilivnoy 60sm 30w", narxi:Math.round( 29000 /a*b/100)*100},
+    { nomi: "Qulf MTX 50mm", narxi:Math.round( 30000 /a*b/100)*100},
+    { nomi: "Shit VESTA 6li", narxi:Math.round( 26000 /a*b/100)*100},
+    { nomi: "Zamok sora kalit SF 818", narxi:Math.round( 80000 /a*b/100)*100},
+    { nomi: "22041 Dasta bolta", narxi:Math.round( 27000 /a*b/100)*100},
+    { nomi: "22043 Dasta balta", narxi:Math.round( 27000 /a*b/100)*100},
+    { nomi: "11165 To'kish rezinka", narxi:Math.round( 34000 /a*b/100)*100},
+    { nomi: "Ruchka mebel kichik", narxi:Math.round( 3000 /a*b/100)*100},
+    { nomi: "Ruchka mebel katta", narxi:Math.round( 4000 /a*b/100)*100},
+    { nomi: "Ugolnik oq ortacha", narxi:Math.round( 3300 /a*b/100)*100},
+    { nomi: "Qran ugl 20mm UNIDAS", narxi:Math.round( 14000 /a*b/100)*100},
+    { nomi: "Adaptor topli pol plastmast", narxi:Math.round( 10000 /a*b/100)*100},
+    { nomi: "Chehol truba 22mm (metr)", narxi:Math.round( 3500 /a*b/100)*100},
+    { nomi: "Drsak 51", narxi:Math.round( 64000 /a*b/100)*100},
+    { nomi: "Amerikanka temir 20mm", narxi:Math.round( 23000 /a*b/100)*100},
+    { nomi: "Amerikanka temir 25mm", narxi:Math.round( 33000 /a*b/100)*100},
+    { nomi: "Amerikanka temir 40mm", narxi:Math.round( 63000 /a*b/100)*100},
+    { nomi: "Amerikanka temir 50mm", narxi:Math.round( 115000 /a*b/100)*100},
+    { nomi: "Amerikanka temir 63mm", narxi:Math.round( 140000 /a*b/100)*100},
+    { nomi: "Sim pvs 2x2.5 arzon ", narxi:Math.round( 4500 /a*b/100)*100},
+    { nomi: "Nasos GRANDFAR serkulaysioniy 32-8", narxi:Math.round( 550000 /a*b/100)*100},
+    { nomi: "Nasos ZARB 32-8", narxi:Math.round( 530000 /a*b/100)*100},
+    { nomi: "Nasos serkulyasioniny NERO 32-8", narxi:Math.round( 560000 /a*b/100)*100},
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
@@ -3788,7 +4049,151 @@ let products =  [
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
     { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
-
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
+    { nomi: "", narxi:Math.round( 10 /a*b/100)*100},
 
 
 
@@ -3954,6 +4359,21 @@ function saveToDB(btn) {
     alert(`${name} bazaga qo'shildi!`);
   }
   localStorage.setItem("productDB", JSON.stringify(products));
+}
+
+// Sana qo'shish va chop etish funksiyasi
+function addDateAndPrint() {
+  const today = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+  const dateString = today.toLocaleDateString('uz-UZ', options);
+  
+  const dateElement = document.getElementById('printDate');
+  dateElement.textContent = dateString;
+  dateElement.style.display = 'block';
+  
+  setTimeout(() => {
+    window.print();
+  }, 100);
 }
 
 window.onload = loadTableState;
